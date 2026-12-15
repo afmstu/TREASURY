@@ -1,25 +1,37 @@
+"""
+EVDS 3 -> Excel güncelleme (APKO)
+
+Kullanım:
+    python evds_apko.py            -> tüm sayfaları günceller (Book1.xlsx)
+    python evds_apko.py --test     -> sadece bağlantı + ayrıştırma testi
+    python evds_apko.py --debug    -> her isteğin URL'sini ve ham yanıtını yazdırır
+    python evds_apko.py --kesif    -> anahtar kelimelere göre seri kataloğu çıkarır
+Spyder'da: Run > Configuration per file > Command line options kısmına --test vb. yazın.
+"""
 import os
 import sys
-import requests
-import pandas as pd
-from datetime import datetime, timedelta
 import warnings
+from datetime import datetime, timedelta
+
+import pandas as pd
+import requests
 
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
 # 1. AYARLAR
 # ==============================================================================
-# Not: Anahtarı EVDS'ten yenileyip buraya yazın (veya EVDS_API_KEY ortam değişkeni).
-API_KEY = os.environ.get("EVDS_API_KEY", "BURAYA_YENI_ANAHTAR")
+# Anahtar: EVDS_API_KEY veya EVDS_KEY ortam değişkeni ya da doğrudan buraya yazın.
+API_KEY = os.environ.get("EVDS_API_KEY") or os.environ.get("EVDS_KEY") or "BURAYA_YENI_ANAHTAR"
 EXCEL_DOSYASI = r"C:\Users\mozkoca\Desktop\Book1.xlsx"
 KATALOG_DOSYASI = r"C:\Users\mozkoca\Desktop\evds_seri_katalog.xlsx"
 
 BASE_URL = "https://evds3.tcmb.gov.tr/igmevdsms-dis/"
 HEADERS = {"key": API_KEY}
+DEBUG = "--debug" in sys.argv
 
 # ==============================================================================
-# 2. MEVCUT SERİLER (değişmedi)
+# 2. MEVCUT SERİLER
 # ==============================================================================
 KREDI_MEVDUAT_SERILERI = {
     "TP.KTF10": "Sektör İhtiyaç (TL)",
@@ -91,12 +103,14 @@ FON_DETAY_SERILERI = {
 }
 
 # ==============================================================================
-# 3. YENİ SERİLER – KATILIM BANKASI APKO
+# 3. YENİ SERİLER
 #    [✓] = kod büyük ihtimalle doğru   [?] = önce --kesif ile doğrulayın
-#    Boş sözlükleri --kesif çıktısındaki kodlarla doldurun.
 # ==============================================================================
 
-# 3a. Kur & Altın (günlük) – altın hesapları ve YP pozisyonu için  [✓]
+# 3a. Kur & Altın (günlük)  [✓]
+#     Not: EVDS 3'te TP.DK.USD.A (".YTL" eksiz) çalıştığı doğrulandı. ".YTL"li
+#     kodlar reddedilirse script bunları "Geçersiz kodlar" olarak raporlar;
+#     o durumda sonlarındaki ".YTL"yi silin.
 KUR_ALTIN_SERILERI = {
     "TP.DK.USD.A.YTL": "USD Alış",
     "TP.DK.USD.S.YTL": "USD Satış",
@@ -105,51 +119,51 @@ KUR_ALTIN_SERILERI = {
     "TP.MK.KUL.YTL": "Külçe Altın Satış (TL/gr)",
 }
 
-# 3b. Enflasyon (aylık) – reel kâr payı / reel getiri hesabı  [✓]
+# 3b. Yurt dışı yerleşikler portföy hareketleri (haftalık, milyon USD)  [✓]
+PORTFOY_SERILERI = {
+    "TP.MKNETHAR.M7": "Hisse Senedi Net Hareketler",
+    "TP.MKNETHAR.M8": "DİBS Net Hareketler",
+}
+
+# 3c. Enflasyon (aylık)
+#     DİKKAT: TP.FG.J0 Ocak 2026'dan sonra güncellenmiyor (baz yılı değişmiş
+#     olabilir). EVDS 3'te güncel TÜFE kodunu bulup buraya ekleyin.
 ENFLASYON_SERILERI = {
     "TP.FG.J0": "TÜFE (2003=100)",
     "TP.TUFE1YI.T1": "Yİ-ÜFE (2003=100)",
 }
 
-# 3c. Para arzı (haftalık/aylık)  [✓/?]
+# 3d. Para arzı (haftalık/aylık)  [✓/?]
 PARA_ARZI_SERILERI = {
     "TP.PR.ARZ01": "M1",
     "TP.PR.ARZ13": "M2",
     "TP.PR.ARZ22": "M3",
 }
 
-# 3d. Katılım fonu kâr payı oranları (TL/USD/EUR, vade kırılımlı)  [?]
-#     Mevduat faizleriyle (kredi_mevduat sheet'i) karşılaştırma için en kritik seri.
-#     --kesif anahtar kelime: "kâr payı", "katılım fon"
+# 3e. Katılım fonu kâr payı oranları  [?]  --kesif: "kâr payı", "katılım fon"
 KAR_PAYI_SERILERI = {
     # "TP.XXX.YYY": "Katılım Fonu TL 1 Aya Kadar",
 }
 
-# 3e. BDDK haftalık – katılım bankaları kredi / katılım fonu / altın hesapları  [?]
-#     --kesif anahtar kelime: "katılım bankaları", "haftalık bankacılık"
+# 3f. BDDK haftalık – katılım bankaları  [?]  --kesif: "katılım bankaları"
 KATILIM_HAFTALIK_SERILERI = {
     # "TP.XXX.YYY": "Katılım Bankaları Toplam Krediler",
-    # "TP.XXX.YYY": "Katılım Bankaları Katılım Fonları TL",
-    # "TP.XXX.YYY": "Katılım Bankaları Katılım Fonları YP",
 }
 
-# 3f. Yurt içi yerleşiklerin DTH ve altın mevduatı (haftalık) – dolarizasyon  [?]
-#     --kesif anahtar kelime: "döviz tevdiat", "yurt içi yerleşik"
+# 3g. Yurt içi yerleşiklerin DTH ve altın mevduatı  [?]  --kesif: "döviz tevdiat"
 DTH_SERILERI = {
     # "TP.XXX.YYY": "Yerleşik DTH (Milyon USD)",
-    # "TP.XXX.YYY": "Kıymetli Maden Hesapları (Milyon USD)",
 }
 
-# Keşif modunda aranacak anahtar kelimeler
 KESIF_KELIMELERI = [
     "kâr payı", "kar payı", "katılım", "döviz tevdiat",
     "kıymetli maden", "yurt içi yerleşik", "politika faizi",
     "kira sertifika", "zorunlu karşılık", "piyasa katılımcıları",
+    "tüketici fiyat",
 ]
 
 # ==============================================================================
 # 4. SAYFA KONFİGÜRASYONU: sayfa adı -> (seri sözlüğü, geriye kaç gün)
-#    Aylık seriler için gün sayısını uzun tutun (en az 400).
 # ==============================================================================
 SAYFA_KONFIG = {
     "kredi_mevduat": (KREDI_MEVDUAT_SERILERI, 35),
@@ -158,8 +172,8 @@ SAYFA_KONFIG = {
     "tcmb_fonlama": (TCMB_FONLAMA_SERILERI, 10),
     "NUR": (NUR_VERILERI, 35),
     "FonDetay": (FON_DETAY_SERILERI, 35),
-    # --- yeni ---
     "kur_altin": (KUR_ALTIN_SERILERI, 10),
+    "Portfoy": (PORTFOY_SERILERI, 35),
     "enflasyon": (ENFLASYON_SERILERI, 400),
     "para_arzi": (PARA_ARZI_SERILERI, 60),
     "kar_payi": (KAR_PAYI_SERILERI, 35),
@@ -167,7 +181,6 @@ SAYFA_KONFIG = {
     "dth": (DTH_SERILERI, 35),
 }
 
-# Eski sütunlar atılıp sadece hedef sütunlar tutulacak sayfalar
 SABIT_SUTUNLU_SAYFALAR = {"piyasa_swap", "acik_pozisyon"}
 
 
@@ -176,28 +189,75 @@ def _benzersiz(liste):
 
 
 # ==============================================================================
-# 5. VERİ ÇEKME
+# 5. TARİH AYRIŞTIRMA (pandas sürümünden bağımsız)
+#    01-12-2026 (günlük/haftalık), 2026-11 (aylık), 2026-Q3 (çeyreklik),
+#    2026 (yıllık), Excel'den gelen 2026-12-01 / datetime değerleri
+# ==============================================================================
+def _tarih(deger):
+    if pd.isna(deger):
+        return pd.NaT
+    if isinstance(deger, (pd.Timestamp, datetime)):
+        return pd.Timestamp(deger)
+    s = str(deger).strip()
+    if "-Q" in s:
+        y, q = s.split("-Q")
+        return pd.Timestamp(int(y), int(q) * 3, 1)
+    for fmt in ("%d-%m-%Y", "%Y-%m-%d", "%Y-%m-%d %H:%M:%S", "%d.%m.%Y", "%Y-%m", "%Y"):
+        try:
+            return pd.to_datetime(s, format=fmt)
+        except ValueError:
+            pass
+    return pd.to_datetime(s, dayfirst=True, errors="coerce")
+
+
+def _tarih_sutunu(seri):
+    return seri.map(_tarih).dt.strftime("%Y-%m-%d")
+
+
+# ==============================================================================
+# 6. VERİ ÇEKME
 # ==============================================================================
 def _istek(seri_kodlari, baslangic_str, bitis_str):
+    """Başarılıysa items listesi, başarısızsa None döner (nedenini yazdırır)."""
     url = (
         f"{BASE_URL}series={'-'.join(seri_kodlari)}"
         f"&startDate={baslangic_str}&endDate={bitis_str}&type=json"
     )
     try:
-        yanit = requests.get(url, headers=HEADERS, timeout=25)
+        yanit = requests.get(url, headers=HEADERS, timeout=60)
     except requests.RequestException as e:
-        print(f"[HATA] Bağlantı sorunu: {e}")
+        print(f"   [HATA] Bağlantı sorunu: {e}")
         return None
+
+    if DEBUG:
+        print(f"   URL: {yanit.url}")
+        print(f"   {yanit.status_code} {yanit.headers.get('Content-Type')} {yanit.text[:200]}")
+
     if yanit.status_code != 200:
+        if DEBUG or len(seri_kodlari) > 1:
+            print(f"   [HTTP {yanit.status_code}] {yanit.text[:120]}")
+        return None
+    if "json" not in (yanit.headers.get("Content-Type") or ""):
+        print(f"   [HATA] JSON yerine başka yanıt geldi: {yanit.text[:120]}")
         return None
     try:
         return yanit.json().get("items", [])
     except ValueError:
+        print("   [HATA] Yanıt JSON olarak okunamadı.")
         return None
 
 
+def _items_df(items, kodlar):
+    """items -> Tarih + seri kolonları (TP_X_Y adlarıyla). UNIXTIME, YEARWEEK vb. atılır."""
+    df = pd.DataFrame(items)
+    if df.empty or "Tarih" not in df.columns:
+        return pd.DataFrame()
+    kolonlar = ["Tarih"] + [k.replace(".", "_") for k in kodlar if k.replace(".", "_") in df.columns]
+    return df[kolonlar]
+
+
 def evds_veri_cek(seri_sozlugu, baslangic_str, bitis_str):
-    """Önce toplu çeker; EVDS tek hatalı kod yüzünden tüm isteği reddederse
+    """Önce toplu çeker; EVDS tek hatalı kod yüzünden isteği reddederse
     serileri tek tek çekip hatalı kodları raporlar."""
     if not seri_sozlugu:
         return pd.DataFrame()
@@ -213,33 +273,34 @@ def evds_veri_cek(seri_sozlugu, baslangic_str, bitis_str):
             if tek is None:
                 hatali.append(kod)
                 continue
-            if tek:
-                p = pd.DataFrame(tek).drop(columns=["UNIXTIME"], errors="ignore")
-                parcalar.append(p.set_index("Tarih"))
+            p = _items_df(tek, [kod])
+            if not p.empty and len(p.columns) > 1:
+                parcalar.append(p.drop_duplicates("Tarih").set_index("Tarih"))
         if hatali:
             print(f"   [UYARI] Geçersiz/erişilemeyen kodlar: {', '.join(hatali)}")
         if not parcalar:
             return pd.DataFrame()
         df = pd.concat(parcalar, axis=1).reset_index()
     else:
-        if not items:
+        df = _items_df(items, kodlar)
+        if df.empty:
             return pd.DataFrame()
-        df = pd.DataFrame(items).drop(columns=["UNIXTIME"], errors="ignore")
+        eksik = [k for k in kodlar if k.replace(".", "_") not in df.columns]
+        if eksik:
+            print(f"   [UYARI] Yanıtta olmayan seriler: {', '.join(eksik)}")
 
-    df.rename(columns={k.replace(".", "_"): v for k, v in seri_sozlugu.items()}, inplace=True)
+    df = df.rename(columns={k.replace(".", "_"): v for k, v in seri_sozlugu.items()})
     df = df.loc[:, ~df.columns.duplicated()]
-    # Aylık seriler "2026-11" biçiminde gelebilir -> ayın 1'i olarak okunur
-    df["Tarih"] = pd.to_datetime(
-        df["Tarih"], format="mixed", dayfirst=True, errors="coerce"
-    ).dt.strftime("%Y-%m-%d")
+    df["Tarih"] = _tarih_sutunu(df["Tarih"])
     df = df.dropna(subset=["Tarih"])
 
-    for col in seri_sozlugu.values():
-        if col in df.columns:
-            df[col] = pd.to_numeric(df[col], errors="coerce")
-
     veri_sutunlari = [c for c in df.columns if c != "Tarih"]
-    return df.dropna(subset=veri_sutunlari, how="all")
+    for col in veri_sutunlari:
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+
+    if not veri_sutunlari:
+        return pd.DataFrame()
+    return df.dropna(subset=veri_sutunlari, how="all").reset_index(drop=True)
 
 
 def acik_pozisyon_cek(baslangic_str, bitis_str):
@@ -255,14 +316,26 @@ def acik_pozisyon_cek(baslangic_str, bitis_str):
 
 
 # ==============================================================================
-# 6. SERİ KEŞİF MODU  ->  python evds_apko.py --kesif
-#    EVDS'teki tüm veri gruplarını tarar, anahtar kelimeye uyan grupların
-#    serilerini (kod, ad, frekans, tarih aralığı) bir Excel kataloğuna yazar.
+# 7. TEST MODU  ->  python evds_apko.py --test
+# ==============================================================================
+def test():
+    bugun = datetime.today()
+    bas = (bugun - timedelta(days=15)).strftime("%d-%m-%Y")
+    bit = bugun.strftime("%d-%m-%Y")
+    df = evds_veri_cek({"TP.DK.USD.A": "USD Alış"}, bas, bit)
+    print(df.tail())
+    print("TEST BAŞARILI" if not df.empty else "TEST: tablo boş! --debug ile çalıştırın.")
+
+
+# ==============================================================================
+# 8. SERİ KEŞİF MODU  ->  python evds_apko.py --kesif
 # ==============================================================================
 def _meta_get(yol):
     for kok in (BASE_URL, "https://evds2.tcmb.gov.tr/service/evds/"):
         try:
             r = requests.get(kok + yol, headers=HEADERS, timeout=40)
+            if DEBUG:
+                print(f"   META {r.status_code} {kok + yol} {r.text[:150]}")
             if r.status_code == 200:
                 return r.json()
         except (requests.RequestException, ValueError):
@@ -273,7 +346,7 @@ def _meta_get(yol):
 def seri_kesif():
     gruplar = _meta_get("datagroups/mode=0&type=json")
     if not gruplar:
-        print("[HATA] Veri grubu listesi alınamadı (anahtar/URL kontrol edin).")
+        print("[HATA] Veri grubu listesi alınamadı. --kesif --debug ile yanıtı görün.")
         return
     df_g = pd.DataFrame(gruplar)
     ad_sutun = next((c for c in ("DATAGROUP_NAME", "DATAGROUP_NAME_TR") if c in df_g.columns), None)
@@ -307,7 +380,7 @@ def seri_kesif():
 
 
 # ==============================================================================
-# 7. EXCEL GÜNCELLEME
+# 9. EXCEL GÜNCELLEME
 # ==============================================================================
 def excel_guncelle():
     if os.path.exists(EXCEL_DOSYASI):
@@ -325,6 +398,7 @@ def excel_guncelle():
             print(f"[{sayfa}] Seri tanımlı değil, atlandı (--kesif ile kod bulun).")
             continue
 
+        print(f"[{sayfa}] çekiliyor...")
         baslangic = (bugun - timedelta(days=gun)).strftime("%d-%m-%Y")
         df_eski = tum_sayfalar.get(sayfa, pd.DataFrame()).copy()
         sayfa_bos = df_eski.empty or len(df_eski.columns) == 0
@@ -358,23 +432,21 @@ def excel_guncelle():
             df_eski = df_eski.loc[:, ~df_eski.columns.str.startswith("Unnamed:")]
             df_eski = df_eski.loc[:, ~df_eski.columns.duplicated()]
             if "Tarih" not in df_eski.columns:
-                df_eski.rename(columns={df_eski.columns[0]: "Tarih"}, inplace=True)
+                df_eski = df_eski.rename(columns={df_eski.columns[0]: "Tarih"})
 
             if sayfa in SABIT_SUTUNLU_SAYFALAR:
                 sutunlar = hedef_sutunlar
             else:
                 sutunlar = _benzersiz(list(df_eski.columns) + hedef_sutunlar)
 
-            df_eski["Tarih"] = pd.to_datetime(
-                df_eski["Tarih"], format="mixed", dayfirst=True, errors="coerce"
-            ).dt.strftime("%Y-%m-%d")
-            df_eski.dropna(subset=["Tarih"], inplace=True)
+            df_eski["Tarih"] = _tarih_sutunu(df_eski["Tarih"])
+            df_eski = df_eski.dropna(subset=["Tarih"])
 
             df_son = (
                 pd.concat([df_eski, df_yeni], ignore_index=True)
                 .drop_duplicates(subset=["Tarih"], keep="last")
                 .sort_values("Tarih")
-                .copy()
+                .reset_index(drop=True)
             )
 
         # --- Türetilmiş sütunlar ---
@@ -394,21 +466,23 @@ def excel_guncelle():
             for col in ("TÜFE (2003=100)", "Yİ-ÜFE (2003=100)"):
                 if col in df_son.columns:
                     s = pd.to_numeric(df_son[col], errors="coerce")
-                    df_son[f"{col} Aylık %"] = s.pct_change() * 100
-                    df_son[f"{col} Yıllık %"] = s.pct_change(12) * 100
+                    df_son[f"{col} Aylık %"] = s.pct_change(fill_method=None) * 100
+                    df_son[f"{col} Yıllık %"] = s.pct_change(12, fill_method=None) * 100
                     sutunlar = _benzersiz(sutunlar + [f"{col} Aylık %", f"{col} Yıllık %"])
 
         if sayfa == "kur_altin" and {"USD Alış", "Külçe Altın Satış (TL/gr)"} <= set(df_son.columns):
             # Ons/USD yaklaşık: (TL/gr * 31.1035) / USDTRY
             df_son["Altın Ons (USD, yaklaşık)"] = (
-                df_son["Külçe Altın Satış (TL/gr)"] * 31.1035 / df_son["USD Alış"]
+                pd.to_numeric(df_son["Külçe Altın Satış (TL/gr)"], errors="coerce") * 31.1035
+                / pd.to_numeric(df_son["USD Alış"], errors="coerce")
             )
             sutunlar = _benzersiz(sutunlar + ["Altın Ons (USD, yaklaşık)"])
 
         mevcut = [c for c in sutunlar if c in df_son.columns]
         tum_sayfalar[sayfa] = df_son[mevcut]
         guncellenen += 1
-        print(f"[BAŞARILI] '{sayfa}' güncellendi. Çekilen: {len(df_yeni)} | Toplam: {len(tum_sayfalar[sayfa])}")
+        print(f"[BAŞARILI] '{sayfa}' güncellendi. Çekilen: {len(df_yeni)} | "
+              f"Toplam: {len(tum_sayfalar[sayfa])} | Son tarih: {df_yeni['Tarih'].max()}")
 
     if guncellenen > 0:
         try:
@@ -421,7 +495,11 @@ def excel_guncelle():
 
 
 if __name__ == "__main__":
+    if API_KEY.startswith("BURAYA"):
+        sys.exit("[HATA] API anahtarı yok. EVDS_API_KEY ortam değişkenine ya da koddaki API_KEY satırına yazın.")
     if "--kesif" in sys.argv:
         seri_kesif()
+    elif "--test" in sys.argv:
+        test()
     else:
         excel_guncelle()
