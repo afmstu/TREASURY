@@ -1,1 +1,284 @@
+import os
+import requests
+import pandas as pd
+from datetime import datetime, timedelta
+import warnings
 
+warnings.filterwarnings("ignore")
+
+# ==============================================================================
+# 1. AYARLAR
+# ==============================================================================
+# Not: Anahtarı EVDS'ten yenileyip buraya yazın.
+API_KEY = "Xef6va97VX"
+EXCEL_DOSYASI = r"C:\Users\mozkoca\Desktop\Book1.xlsx"
+SAYFA_ADLARI = {
+    "kredi_mevduat": "kredi_mevduat",
+    "acik_pozisyon": "acik_pozisyon",
+    "piyasa_swap": "piyasa_swap",
+    "tcmb_fonlama": "tcmb_fonlama",
+    "NUR": "NUR",
+    "FonDetay": "FonDetay",
+}
+BASE_URL = "https://evds3.tcmb.gov.tr/igmevdsms-dis/"
+HEADERS = {"key": API_KEY}
+
+# ==============================================================================
+# 2. EVDS 3 SERİ KODLARI (kodlar NOKTALI yazılmalı: TP.XXX.YYY)
+# ==============================================================================
+KREDI_MEVDUAT_SERILERI = {
+    "TP.KTF10": "Sektör İhtiyaç (TL)",
+    "TP.KTF101": "Sektör İhtiyaç (TL) (KMH Dahil)",
+    "TP.KTF11": "Sektör Taşıt (TL)",
+    "TP.KTF12": "Sektör Konut (TL)",
+    "TP.KTF17": "Sektör Ticari (TL)",
+    "TP.KTF17.EUR": "Sektör Ticari (EUR)",
+    "TP.KTF17.USD": "Sektör Ticari (USD)",
+    "TP.KTF171": "Sektör Ticari (TL) (KMH & Kurumsal KK Hariç)",
+    "TP.KTF18": "Sektör Tüketici (TL)",
+    "TP.KTF181": "Sektör Tüketici (TL) (KMH Dahil)",
+    "TP.EUR.MT06": "Sektör Mevduat (EUR) (Toplam)",
+    "TP.TRY.MT01": "Sektör Mevduat (TL) (1 Aya Kadar)",
+    "TP.TRY.MT02": "Sektör Mevduat (TL) (3 Aya Kadar)",
+    "TP.TRY.MT03": "Sektör Mevduat (TL) (6 Aya Kadar)",
+    "TP.TRY.MT04": "Sektör Mevduat (TL) (1 Yıla Kadar)",
+    "TP.TRY.MT05": "Sektör Mevduat (TL) (1 Yıldan Uzun)",
+    "TP.TRY.MT06": "Sektör Mevduat (TL) (Toplam)",
+    "TP.USD.MT06": "Sektör Mevduat (USD) (Toplam)",
+}
+
+ACIK_POZISYON_HAFTALIK = {
+    "TP.DOVVARNC.K15": "Toplam Açık Pozisyonlar ( - )",
+    "TP.DOVVARNC.K16": "0-1 Ay (Milyon USD)",
+    "TP.DOVVARNC.K17": "2-3 Ay (Milyon USD)",
+    "TP.DOVVARNC.K18": "4-12 Ay (Milyon USD)",
+    "TP.DOVVARNC.K19": "Altın (Milyon USD)",
+}
+
+KUR_SERISI = {
+    "TP.DK.USD.A.YTL": "TCMB USD Alış Kur",
+}
+
+PIYASA_SWAP_SERILERI = {
+    "TP.APIFON3": "Net Fonlama*",
+    "TP.APIFON4": "A.O.F.M",
+    "TP.AOFOBAP": "Gecelik Repo",
+    "TP.SWAPTEKTAR.SWAPXSATIMSTOKUSDTUTAR": "Ters Swap Altın**",
+    "TP.SWAPTEKTAR.SWAPPSATIMSTOKUSDTUTAR": "Ters Swap Döviz**",
+    "TP.TLUZVADDOV.S3": "NDF***",
+}
+
+TCMB_FONLAMA_SERILERI = {
+    "TP.APIFON1.TOP": "Toplam Fonlama",
+    "TP.APIFON2.TOP": "Toplam Sterilizasyon",
+    "TP.APIFON3": "Net Fonlama",
+    "TP.APIFON4": "A.O.F.M",
+}
+
+NUR_VERILERI = {
+    "TP.AB.C1": "Altın(Milyon ABD Doları)-Düzey",
+    "TP.AB.C2": "Merkez Bankası Brüt Döviz Rezervleri(Milyon ABD Doları)-Düzey",
+    "TP.AB.TOPLAM": "AB Toplam (Bin TL)-Düzey",
+    "TP.AB.N06": "2A-Net Uluslararası Rezervler (1+2+3)(Bin TL)-Düzey",
+    "TP.BL084": "P32.Bankacılık Sektörü Mevduatı YP(Bin TL)-Düzey",
+    "TP.BL087": "P323.Zorunlu Karşılıklar Bloke Hesabı YP(Bin TL)-Düzey",
+    "TP.BL088": "P3231.Nakit YP(Bin TL)-Düzey",
+    "TP.BL089": "P3232.Altın YP(Bin TL)-Düzey",
+    "TP.BL0891": "P3232.Altın (Safi Gram)-Düzey",
+}
+
+FON_DETAY_SERILERI = {
+    "TP.APIFON1.IHA": "İhale Yoluyla Fonlama (11.25)",
+    "TP.APIFON1.KOT.A": "BIST ON Repo/ Kotasyon Repo/PY Repo (12.75-10.25)",
+    "TP.APIFON1.KOT.B": "TL Depo (12.75)",
+    "TP.APIFON1.KOT.C": "GLP Depo, Repo (%14.25)",
+    "TP.APIFON1.KOT.T": "Kotasyon Yoluyla Toplam Fonlama",
+    "TP.APIFON1.TOP": "Toplam Fonlama",
+    "TP.APIFON4": "Ağırlıklı Fonlama Maliyeti",
+}
+
+
+def _benzersiz(liste):
+    """Sırayı koruyarak tekrar eden sütun adlarını atar."""
+    return list(dict.fromkeys(liste))
+
+
+# ==============================================================================
+# 3. VERİ ÇEKME
+# ==============================================================================
+def evds_veri_cek(seri_sozlugu, baslangic_str, bitis_str):
+    url = (
+        f"{BASE_URL}series={'-'.join(seri_sozlugu.keys())}"
+        f"&startDate={baslangic_str}&endDate={bitis_str}&type=json"
+    )
+    try:
+        yanit = requests.get(url, headers=HEADERS, timeout=25)
+    except requests.RequestException as e:
+        print(f"[HATA] Bağlantı sorunu: {e}")
+        return pd.DataFrame()
+
+    if yanit.status_code != 200:
+        print(f"[HATA] Veri çekilemedi ({yanit.status_code}): {yanit.text[:150]}")
+        return pd.DataFrame()
+
+    try:
+        items = yanit.json().get("items", [])
+    except ValueError:
+        print(f"[HATA] JSON okunamadı: {yanit.text[:150]}")
+        return pd.DataFrame()
+
+    if not items:
+        return pd.DataFrame()
+
+    df = pd.DataFrame(items).drop(columns=["UNIXTIME"], errors="ignore")
+    # EVDS yanıtta sütunları TP_XXX_YYY biçiminde döndürür
+    df.rename(columns={k.replace(".", "_"): v for k, v in seri_sozlugu.items()}, inplace=True)
+    df = df.loc[:, ~df.columns.duplicated()]
+    df["Tarih"] = pd.to_datetime(
+        df["Tarih"], dayfirst=True, errors="coerce"
+    ).dt.strftime("%Y-%m-%d")
+    df = df.dropna(subset=["Tarih"])
+
+    for col in seri_sozlugu.values():
+        if col in df.columns:
+            df[col] = pd.to_numeric(df[col], errors="coerce")
+
+    veri_sutunlari = [c for c in df.columns if c != "Tarih"]
+    return df.dropna(subset=veri_sutunlari, how="all")
+
+
+def acik_pozisyon_cek(baslangic_str, bitis_str):
+    # Haftalık pozisyon ve günlük kur ayrı çekilip Tarih üzerinden birleştirilir
+    df_poz = evds_veri_cek(ACIK_POZISYON_HAFTALIK, baslangic_str, bitis_str)
+    if df_poz.empty:
+        return pd.DataFrame()
+
+    df_kur = evds_veri_cek(KUR_SERISI, baslangic_str, bitis_str)
+    if not df_kur.empty:
+        df_poz = pd.merge(df_poz, df_kur, on="Tarih", how="left")
+    else:
+        df_poz["TCMB USD Alış Kur"] = pd.NA
+
+    return df_poz
+
+
+# ==============================================================================
+# 4. EXCEL GÜNCELLEME
+# ==============================================================================
+def excel_guncelle():
+    if os.path.exists(EXCEL_DOSYASI):
+        tum_sayfalar = pd.read_excel(EXCEL_DOSYASI, sheet_name=None)
+    else:
+        print(f"[BİLGİ] {EXCEL_DOSYASI} bulunamadı, yeni dosya oluşturulacak.")
+        tum_sayfalar = {}
+
+    konfig = {
+        SAYFA_ADLARI["kredi_mevduat"]: (KREDI_MEVDUAT_SERILERI, 35),
+        SAYFA_ADLARI["acik_pozisyon"]: (ACIK_POZISYON_HAFTALIK, 35),
+        SAYFA_ADLARI["piyasa_swap"]: (PIYASA_SWAP_SERILERI, 10),
+        SAYFA_ADLARI["tcmb_fonlama"]: (TCMB_FONLAMA_SERILERI, 10),
+        SAYFA_ADLARI["NUR"]: (NUR_VERILERI, 35),
+        SAYFA_ADLARI["FonDetay"]: (FON_DETAY_SERILERI, 35),
+    }
+
+    bugun = datetime.today()
+    bitis = bugun.strftime("%d-%m-%Y")
+    guncellenen = 0
+
+    for sayfa, (seriler, gun) in konfig.items():
+        baslangic = (bugun - timedelta(days=gun)).strftime("%d-%m-%Y")
+        df_eski = tum_sayfalar.get(sayfa, pd.DataFrame()).copy()
+        sayfa_bos = df_eski.empty or len(df_eski.columns) == 0
+
+        if sayfa == SAYFA_ADLARI["acik_pozisyon"]:
+            df_yeni = acik_pozisyon_cek(baslangic, bitis)
+        else:
+            df_yeni = evds_veri_cek(seriler, baslangic, bitis)
+
+        if df_yeni.empty:
+            print(f"[{sayfa}] Son {gun} gün ({baslangic} -> {bitis}) için veri dönmedi.")
+            continue
+
+        if sayfa == SAYFA_ADLARI["acik_pozisyon"]:
+            hedef_sutunlar = [
+                "Tarih",
+                "Toplam Açık Pozisyonlar ( - )",
+                "0-1 Ay (Milyon USD)",
+                "2-3 Ay (Milyon USD)",
+                "4-12 Ay (Milyon USD)",
+                "Altın (Milyon USD)",
+                "TCMB USD Alış Kur",
+                "0-1 Ay (Milyon TL)",
+                "2-3 Ay (Milyon TL)",
+                "4-12 Ay (Milyon TL)",
+                "Altın (Milyon TL)",
+            ]
+        else:
+            hedef_sutunlar = _benzersiz(["Tarih"] + list(seriler.values()))
+
+        if sayfa_bos:
+            sutunlar = hedef_sutunlar
+            df_son = (
+                df_yeni.drop_duplicates(subset=["Tarih"], keep="last")
+                .sort_values("Tarih")
+                .copy()
+            )
+        else:
+            df_eski.columns = [str(c).strip() for c in df_eski.columns]
+            df_eski = df_eski.loc[:, ~df_eski.columns.str.startswith("Unnamed:")]
+            df_eski = df_eski.loc[:, ~df_eski.columns.duplicated()]
+            if "Tarih" not in df_eski.columns:
+                df_eski.rename(columns={df_eski.columns[0]: "Tarih"}, inplace=True)
+
+            if sayfa in [SAYFA_ADLARI["piyasa_swap"], SAYFA_ADLARI["acik_pozisyon"]]:
+                sutunlar = hedef_sutunlar
+            else:
+                sutunlar = _benzersiz(list(df_eski.columns) + hedef_sutunlar)
+
+            df_eski["Tarih"] = pd.to_datetime(
+                df_eski["Tarih"],
+                format="mixed",
+                dayfirst=True,
+                errors="coerce",
+            ).dt.strftime("%Y-%m-%d")
+            df_eski.dropna(subset=["Tarih"], inplace=True)
+
+            df_son = (
+                pd.concat([df_eski, df_yeni], ignore_index=True)
+                .drop_duplicates(subset=["Tarih"], keep="last")
+                .sort_values("Tarih")
+                .copy()
+            )
+
+        if sayfa == SAYFA_ADLARI["acik_pozisyon"] and "TCMB USD Alış Kur" in df_son.columns:
+            kur = pd.to_numeric(df_son["TCMB USD Alış Kur"], errors="coerce")
+            for usd_col, tl_col in [
+                ("0-1 Ay (Milyon USD)", "0-1 Ay (Milyon TL)"),
+                ("2-3 Ay (Milyon USD)", "2-3 Ay (Milyon TL)"),
+                ("4-12 Ay (Milyon USD)", "4-12 Ay (Milyon TL)"),
+            ]:
+                if usd_col in df_son.columns:
+                    df_son[tl_col] = pd.to_numeric(df_son[usd_col], errors="coerce").abs() * kur
+            if "Altın (Milyon USD)" in df_son.columns:
+                df_son["Altın (Milyon TL)"] = -pd.to_numeric(df_son["Altın (Milyon USD)"], errors="coerce") * kur
+
+        mevcut_hedef_sutunlar = [c for c in sutunlar if c in df_son.columns]
+        tum_sayfalar[sayfa] = df_son[mevcut_hedef_sutunlar]
+        guncellenen += 1
+        print(
+            f"[BAŞARILI] '{sayfa}' güncellendi. Çekilen satır: {len(df_yeni)} | "
+            f"Toplam satır: {len(tum_sayfalar[sayfa])}"
+        )
+
+    if guncellenen > 0:
+        try:
+            with pd.ExcelWriter(EXCEL_DOSYASI, engine="openpyxl") as writer:
+                for s_adi, s_df in tum_sayfalar.items():
+                    s_df.to_excel(writer, sheet_name=s_adi, index=False)
+            print("\nExcel dosyası başarıyla kaydedildi!")
+        except PermissionError:
+            print("\n[HATA] Excel dosyası açık. Kapatıp tekrar çalıştırın.")
+
+
+if __name__ == "__main__":
+    excel_guncelle()
