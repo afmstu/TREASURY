@@ -1,0 +1,278 @@
+SIRANO	HESAPLAR	Genel Hesap	Genel Hesap Hariç	Dikkate Alınma  Oranları
+1	A. Birinci Kalite Likit Varlıklar			
+2	I. Nakit Değerler ve Merkez Bankaları			
+3	1.1 Kasa	010, 012		100%
+4	1.2 Efektif Deposu	011, 013		100%
+5	1.3 TCMB			
+6	1.3.1 Vadesiz Serbest Hesap	02100, 02000		100%
+7	1.3.2 Vadeli Serbest Hesap	02101, 02001		100%
+8	1.3.3 Zorunlu Karşılıklar	210, 211	211000,211003,211004,211020,211023,211024	100%
+9	1.4 Yurtdışı Şubelerin Bulunduğu Merkez Bankaları			… %
+10	II. Kredi Kalitesi Kademesi %0 Risk Ağırlığına Tekabül Edenler Tarafından İhraç Edilen Borçlanma Araçları			
+11	2.1 Ülke Merkezi Yönetimleri, Merkez Bankaları ya da Bunların Garantisiyle İhraç Edilen Borçlanma Araçları			100%
+12	2.2 Kamu Kuruluşlarınca ya da Bunların Garantisiyle İhraç Edilen Borçlanma Araçları			100%
+13	2.3 Uluslararası Ödemeler Bankası, Uluslararası Para Fonu, Avrupa Birliği, Avrupa Merkez Bankası ya da Çok Taraflı Kalkınma Bankalarınca ya da Bunların Garantisiyle İhraç Edilen Borçlanma Araçları	0335021,0310321		100%
+14	III. Kredi Kalitesi Kademesi %0 Risk Ağırlığına Tekabül Etmeyenler Tarafından İhraç Edilen Borçlanma Araçları			
+15	3.1 T.C. Hazine Müsteşarlığı veya TCMB Tarafından Türk Lirası Cinsinden İhraç Edilen Borçlanma Araçları			100%
+16	3.2 T.C. Hazine Müsteşarlığı veya TCMB Tarafından Yabancı Para Cinsinden İhraç Edilen Borçlanma Araçları	0335020,0310320,03113200		100%
+17	3.3 Ülke Merkezi Yönetimleri, Merkez Bankaları Tarafından Ulusal Para Birimleri Cinsinden İhraç Edilen Borçlanma Araçları			
+18	3.3.1 Yurtdışı Şubelerin Bulunduğu Ülke Merkezi Yönetimleri, Merkez Bankaları Tarafından İhraç Edilenler			100%
+19	3.4 Ülke Merkezi Yönetimleri, Merkez Bankaları Tarafından Ulusal Para Birimi Dışındaki Bir Para Birimi Cinsinden İhraç Edilen İhraç Edilen Borçlanma Araçları			
+20	3.4.1 Yurtdışı Şubelerin Bulunduğu Ülke Merkezi Yönetimleri, Merkez Bankaları Tarafından İhraç Edilenler			100%
+21	A.1 Birinci Kalite Likit Varlıklara İlişkin Düzeltme Tutarı			
+22	A.2 Düzeltilmiş Birinci Kalite Likit Varlıklar (A±A.1)			
+23	B. İkinci Kalite Likit Varlıklar			
+24	B.1 2A Kalite Likit Varlıklar			
+25	I. Kredi Kalitesi Kademesi %20 Risk Ağırlığı Tekabül Edenler Tarafından İhraç Edilen Borçlanma Araçları			
+26	1.1 Ülke Merkezi Yönetimleri, Merkez Bankaları ya da Bunların Garantisiyle İhraç Edilen Borçlanma Araçları			85%
+27	1.2 Kamu Kuruluşları ya da Bunların Garantisiyle İhraç Edilen Borçlanma Araçları			85%
+28	1.3 Çok Taraflı Kalkınma Bankalarınca ya da Bunların Garantisiyle İhraç Edilen Borçlanma Araçları			85%
+29	II.  Kredi Derecelendirme Notu veya Temerrüt Olasılığı AA- veya Daha Yüksek ya da Buna Eşdeğer Olan Borçlanma Araçları			0%
+30	2.1 İpotek Teminatlı Menkul Kıymetler			85%
+31	2.2 Diğer Borçlanma Araçları			85%
+32	B.1.1 2A Kalite Likit Varlıklara İlişkin Düzeltme Tutarı			0%
+33	B.1.2 Düzeltilmiş 2A Kalite Likit Varlıklar (B1±B.1.1)			0%
+34	B.2 2B Kalite Likit Varlıklar			0%
+35	I. Konut İpoteğine Dayalı Menkul Kıymetler			75%
+36	II. Kredi Derecelendirme Notu A+ ile BBB- Arasında Olan Ülke Merkezi Yönetimleri, Merkez Bankaları Tarafından İhraç Edilen Borçlanma Araçları			50%
+37	III. Kredi Derecelendirme Notu veya Temerrüt Olasılığı  A+ ile BBB- Arasında Borçlanma Araçları ya da Buna Eşdeğer Olan Borçlanma Araçları			50%
+38	IV. Hisse Senetleri			50%
+39	B.2.1 2B Kalite Likit Varlıklara İlişkin Düzeltme Tutarı			0%
+40	B.2.2 Düzeltilmiş 2B Kalite Likit Varlıklar (B2±B.2.1)			0%
+41	C. Düzeltilmiş Yüksek Kaliteli Likit Varlık Tutarı			0%
+42	D. 2B Kalite Likit Varlıklara Uygulanan Üst Sınır Aşım Tutarı			0%
+43	E. İkinci Kalite Likit Varlıklara Uygulanan Üst Sınır Aşım Tutarı			0%
+44	F. Bankaya Transfer Edilemeyen Yüksek Kaliteli Likit Varlık Stoku (Md.5/8)			0%
+45	G. Yüksek Kaliteli Likit Varlık Stoku (A+B1+B2-D-E-F)			0%
+46	H. NAKİT ÇIKIŞLARI			Çıkış Oranı
+47	I. Teminatsız Borçlar			0%
+48	1.1 Gerçek Kişi Müşterilere Teminatsız Borçlar			0%
+49	1.1.1 İstikrarlı Mevduat/Katılım Fonu			5%
+50	1.1.2 Düşük İstikrarlı Mevduat/Katılım Fonu			10%
+51	1.1.3 Diğer Mevduat/Katılım Fonu			… %
+52	1.1.4 Bankaca İhraç Edilen Teminatsız Borçlanma Araçları			10%
+53	1.1.5 Teminatsız Diğer Borçlar			10%
+54	1.2 Perakende Müşterilere Teminatsız Borçlar			0%
+55	1.2.1 İstikrarlı Mevduat/Katılım Fonu			5%
+56	1.2.2 Düşük İstikrarlı Mevduat/Katılım Fonu			10%
+57	1.2.3 Diğer Mevduat/Katılım Fonu			… %
+58	1.2.4 Bankaca İhraç Edilen Teminatsız Borçlanma Araçları			10%
+59	1.2.5 Teminatsız Diğer Borçlar			10%
+60	1.3. Diğer Kişilere Teminatsız Borçlar			0%
+61	1.3.1 Kredi Kuruluşu veya Finansal Kuruluş Dışındaki Kuruluşlara Teminatsız Borçlar			0%
+62	1.3.1.1 İstikrarlı Operasyonel Mevduat/Katılım Fonu			5%
+63	1.3.1.2 Düşük İstikrarlı Operasyonel Mevduat/Katılım Fonu			25%
+64	1.3.1.3 İstikrarlı Operasyonel Olmayan Mevduat/Katılım Fonu			20%
+65	1.3.1.4 Düşük İstikrarlı Operasyonel Olmayan Mevduat/Katılım Fonu			40%
+66	1.3.1.5 Teminatsız Diğer Borçlar			40%
+67	1.3.2 Merkezi Yönetimler, Merkez Bankaları, Çok Taraflı Kalkınma Bankaları ve Kamu Kurumlarına Teminatsız Borçlar			0%
+68	1.3.2.1 İstikrarlı Operasyonel Mevduat/Katılım Fonu			5%
+69	1.3.2.2 Düşük İstikrarlı Operasyonel Mevduat/Katılım Fonu			25%
+70	1.3.2.3 İstikrarlı Operasyonel Olmayan Mevduat/Katılım Fonu			20%
+71	1.3.2.4 Düşük İstikrarlı Operasyonel Olmayan Mevduat/Katılım Fonu			40%
+72	1.3.2.5 Teminatsız Diğer Borçlar			40%
+73	1.3.3 Bankalara Teminatsız Borçlar			0%
+74	1.3.3.1 Operasyonel Mevduat/Katılım Fonu			25%
+75	1.3.3.2 Operasyonel Olmayan Mevduat/Katılım Fonu			100%
+76	1.3.3.3 Teminatsız Diğer Borçlar			100%
+77	1.3.4 Diğer Kuruluşlara Teminatsız Borçlar			0%
+78	1.3.4.1 Operasyonel Mevduat/Katılım Fonu			25%
+79	1.3.4.2 Operasyonel Olmayan Mevduat/Katılım Fonu			100%
+80	1.3.4.3 Teminatsız Diğer Borçlar			100%
+81	1.4 Diğer Teminatsız Borçlar			0%
+82	1.4.1 Bankaca İhraç Edilen Gerçek Kişiler veya Perakende Müşteriler Dışındakilerce Alınan Teminatsız Borçlanma Araçları			100%
+83	1.4.2 TCMB'ye Yatırılacak İlave Zorunlu Karşılıklar			100%
+84	1.4.3 Yurtdışı Şubelerin Bulunduğu Merkez Bankalarına Yatırılacak İlave Zorunlu Karşılıklar			100%
+85	1.4.4 Bankanın Kendi Hesabına Yaptığı Açığa Satış İşlemleri			100%
+86	1.4.5 İhtiyatlı Dikkate Alınma Oranı Uygulanan Mevduat/Katılım Fonu (Md.16/3)			#N/A
+87	1.4.6 Diğer			100%
+88	II. Teminatlı Borçlar			0%
+89	2.1 Merkez Bankalarına Teminatlı Borçlar			0%
+90	2.1.1 TCMB			0%
+91	2.1.1.1 Birinci Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+92	2.1.1.1.1 Birinci Kalite Likit Varlık Teminat Tutarı			0%
+93	2.1.1.2 2A Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+94	2.1.1.2.1 2A Kalite Likit Varlık Teminat Tutarı			0%
+95	2.1.1.3 2B Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+96	2.1.1.3.1 Konut İpoteğine Dayalı Menkul Kıymet Teminat Tutarı			0%
+97	2.1.1.3.2 Diğer 2B Kalite Likit Varlık Teminat Tutarı			0%
+98	2.1.1.4 Diğer Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+99	2.1.1.4.1 Diğer Varlık Teminat Tutarı			0%
+100	2.1.2 Yurtdışı Şubelerin Bulunduğu Merkez Bankaları			#N/A
+101	2.1.2.1 Birinci Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+102	2.1.2.1.1 Birinci Kalite Likit Varlık Teminat Tutarı			0%
+103	2.1.2.2 2A Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+104	2.1.2.2.1 2A Kalite Likit Varlık Teminat Tutarı			0%
+105	2.1.2.3 2B Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+106	2.1.2.3.1 Konut İpoteğine Dayalı Menkul Kıymet Teminat Tutarı			0%
+107	2.1.2.3.2 Diğer 2B Kalite Likit Varlık Teminat Tutarı			0%
+108	2.1.2.4 Diğer Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+109	2.1.2.4.1 Diğer Varlık Teminat Tutarı			0%
+110	2.2 T.C. Hazine Müsteşarlığına, Kredi Kalitesi Kademesi %20 veya Daha Düşük Risk Ağırlığına Tekabül Eden Türkiyedeki Kamu Kuruluşlarına ve Çok Taraflı Kalkınma Bankalarına Teminatlı Borçlar			0%
+111	2.2.1 Birinci Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar			0%
+112	2.2.1.1 Birinci Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+113	2.2.1.2 Birinci Kalite Likit Varlık Teminat Tutarı			0%
+114	2.2.2 2A Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar			15%
+115	2.2.2.1 2A Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+116	2.2.2.2 2A Kalite Likit Varlık Teminat Tutarı			0%
+117	2.2.3 2B Kalite Likit Varlıkların  Teminatıyla Sağlanan Fonlar			25%
+118	2.2.3.1 2B Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+119	2.2.3.2 Konut İpoteğine Dayalı Menkul Kıymet Teminat Tutarı			0%
+120	2.2.3.3 Diğer 2B Kalite Likit Varlık Teminat Tutarı			0%
+121	2.2.4 Diğer Varlıkların Teminatıyla Sağlanan Fonlar			25%
+122	2.2.4.1 Diğer Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+123	2.2.4.2 Diğer Varlık Teminat Tutarı			0%
+124	2.3 Yurtdışı Şubelerin Bulunduğu Ülkelerdeki Merkezi Yönetimler ile Yurtdışı Şubelerin Bulunduğu Ülkelerdeki Kredi Kalitesi Kademesi %20 veya Daha Düşük Risk Ağırlığına Tekabül Eden  Kamu Kuruluşlarına Teminatlı Borçlar			0%
+125	2.3.1 Birinci Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar			0%
+126	2.3.1.1 Birinci Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+127	2.3.1.2 Birinci Kalite Likit Varlık Teminat Tutarı			0%
+128	2.3.2 2A Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar			15%
+129	2.3.2.1 2A Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+130	2.3.2.2 2A Kalite Likit Varlık Teminat Tutarı			0%
+131	2.3.3 2B Kalite Likit Varlıkların  Teminatıyla Sağlanan Fonlar			25%
+132	2.3.3.1 2B Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+133	2.3.3.2 Konut İpoteğine Dayalı Menkul Kıymet Teminat Tutarı			0%
+134	2.3.3.3 Diğer 2B Kalite Likit Varlık Teminat Tutarı			0%
+135	2.3.4 Diğer Varlıkların Teminatıyla Sağlanan Fonlar			25%
+136	2.3.4.1 Diğer Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+137	2.3.4.2 Diğer Varlık Teminat Tutarı			0%
+138	2.4 Diğer Kişilere Teminatlı Borçlar			0%
+139	2.4.1 Birinci Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar			0%
+140	2.4.1.1 Birinci Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+141	2.4.1.2 Birinci Kalite Likit Varlık Teminat Tutarı			0%
+142	2.4.2 2A Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar			15%
+143	2.4.2.1 2A Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+144	2.4.1.2 2A Kalite Likit Varlık Teminat Tutarı			0%
+145	2.4.3 2B Kalite Likit Varlıkların  Teminatıyla Sağlanan Fonlar			0%
+146	2.4.3.1 Konut İpoteğine Dayalı Menkul Kıymetlerin Teminatıyla Sağlanan Fonlar			25%
+147	2.4.3.1.1 Konut İpoteğine Dayalı Menkul Kıymetlerin Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+148	2.4.3.1.2 Konut İpoteğine Dayalı Menkul Kıymet Teminat Tutarı			0%
+149	2.4.3.2 Diğer 2B Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar			50%
+150	2.4.3.2.1 Diğer 2B Kalite Likit Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+151	2.4.3.2.2 Diğer 2B Kalite Likit Varlık Teminat Tutarı			0%
+152	2.4.4 Diğer Varlıkların Teminatıyla Sağlanan Fonlar			100%
+153	2.4.4.1 Diğer Varlıkların Teminatıyla Sağlanan Fonlar (Ağırlıklandırılmamış)			0%
+154	2.4.4.2 Diğer Varlık Teminat Tutarı			0%
+155	III. Yapılandırılmış Finansal Araçlardan Borçlar			0%
+156	3.1 Doğrudan Banka Tarafından İhraç edilen Yapılandırılmış Finansal Araçlardan Borçlar			0%
+157	3.1.1 Varlığa Dayalı Menkul Kıymetler			100%
+158	3.1.2 İpotek Teminatlı Menkul Kıymetler			100%
+159	3.1.3 Diğer Yapılandırılmış Finansal Araçlardan Borçlar			100%
+160	3.2 Özel Amaçlı Kuruluşlar Gibi Kuruluşlar Aracılığı ile İhraç Edilen Yapılandırılmış Finansal Araçlardan Borçlar			100%
+161	IV. Bilanço Dışı Borçlar			0%
+162	4.1 Türev Yükümlülükler			100%
+163	4.2 Bankanın Kredi Derecesinin Düşmesine Bağlı Yükümlülükler			100%
+164	4.3 Verilen Teminatların Gerçeğe Uygun Değerlerinde Değişiklik Olması İhtimaline Bağlı Yükümlülükler			0%
+165	4.3.1 Teminatın Birinci Kalite Likit Varlık Niteliğinde Olması			0%
+166	4.3.1.1 Teminatın Birinci Kalite Likit Varlık Niteliğinde Olması (Ağırlıklandırılmamış)			0%
+167	4.3.2 Teminatın Birinci Kalite Likit Varlık Niteliğinde Olmaması			20%
+168	4.4 Alınan Teminatların Karşı Tarafça Her An Geri İstenebilme İhtimaline Bağlı Yükümlülükler			100%
+169	4.5 Teminatların Karşı Tarafa Verilme Tarihinin Gelmesinden Kaynaklanan Yükümlülükler			100%
+170	4.6 Alınan Teminatlardan Yüksek Kaliteli Likit Varlık Olanların Bu Türden Olmayan Teminatlarla Değiştirilme İhtimaline Bağlı Yükümlülükler			100%
+171	4.7 Türev İşlemler ve Diğer Yükümlülüklerin Gerçeğe Uygun Değerlerinde Değişiklik Olması İhtimaline Bağlı Yükümlülükler			100%
+172	4.8 Cayılamaz veya Şarta Bağlı Olarak Cayılabilir Diğer Bilanço Dışı Borçlar			0%
+173	4.8.1 Gerçek Kişilere ve Perakende Müşterilere Yükümlülükler			5%
+174	4.8.2 Mali Olmayan Kuruluşlar, Merkezi Yönetimler, Merkez Bankaları, Kamu Kuruluşları ve Çok Taraflı Kalkınma Bankalarının Finansal Piyasalara Olan Borçları İçin Verilen Ödeme Taahhütleri			30%
+175	4.8.3 Mali Olmayan Kuruluşlar, Merkezi Yönetimler, Merkez Bankaları, Kamu Kuruluşları ve Çok Taraflı Kalkınma Bankalarına Diğer Yükümlülükler			10%
+176	4.8.4 Bankalara Yükümlülükler			40%
+177	4.8.5 Banka Dışındaki Finansal Kuruluşlara Yükümlülükler			0%
+178	4.8.5.1 Yatırım Ortaklıklarına, Yatırım Kuruluşları ile Konut ve Varlık Finansmanı ile İpotek Finansmanı Kuruluşları gibi Özel Amaçlı Kuruluşlara Yükümlülükler			100%
+179	4.8.5.2 Banka Dışındaki Diğer Finansal Kuruluşların Finansal Piyasalara Olan Borçlarına Verilen Ödeme Taahhütleri			100%
+180	4.8.5.3 Banka Dışındaki Diğer Finansal Kuruluşlara Diğer Yükümlülükler			40%
+181	4.8.6 Müşterinin Açığa Satış İşleminden Kaynaklanan Pozisyonunun Başka Bir Müşterinin Yüksek Kaliteli Likit Varlık Niteliğinde Olmayan Teminatı ile Karşılanmasından Doğan Yükümlülükler			50%
+182	4.8.7 Bankanın Açığa Satış İşleminden Kaynaklanan Pozisyonunun Menkul Kıymet Ödünç Piyasası Dışından Sağlanan Menkul Kıymetle Karşılanmasından Doğan Yükümlülükler			100%
+183	4.8.8 Diğer Cayılamaz veya Şarta Bağlı Olarak Cayılabilir Diğer Bilanço Dışı Borçlar (Dış Ticaretin Finansmanı ile Mal ve Hizmet Alımına İlişkin Taahhütler)			5%
+184	4.8.9 Diğer Cayılamaz veya Şarta Bağlı Olarak Cayılabilir Diğer Bilanço Dışı Borçlar			100%
+185	4.9 Herhangi Bir Şarta Bağlı Olmaksızın Cayılabilir Bilanço Dışı Diğer Yükümlülükler			5%
+186	İ. NAKİT GİRİŞLERİ			Giriş Oranı
+187	I. Teminatlı Alacaklar			0%
+188	1.1 Teminatın Birinci Kalite Likit Varlık Olduğu Alacaklar			0%
+189	1.1.1 Teminatın Birinci Kalite Likit Varlık Olduğu Alacaklar (Ağırlıklandırılmamış)			0%
+190	1.1.2 Birinci Kalite Likit Varlık Teminat Tutarı			0%
+191	1.2 Teminatın 2A Kalite Likit Varlık Olduğu Alacaklar			15%
+192	1.2.1 Teminatın 2A Kalite Likit Varlık Olduğu Alacaklar (Ağırlıklandırılmamış)			0%
+193	1.2.2 2A Kalite Likit Varlık Teminat Tutarı			0%
+194	1.3 Teminatın 2B Kalite Likit Varlık Olduğu Alacaklar			0%
+195	1.3.1 Teminatın Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Olduğu Alacaklar			25%
+196	1.3.1.1 Teminatın Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Olduğu Alacaklar (Ağırlıklandırılmamış)			0%
+197	1.3.1.2 Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Teminat Tutarı			0%
+198	1.3.2 Teminatın Diğer 2B Kalite Likit Varlık Olduğu Alacaklar			50%
+199	1.3.2.1 Teminatın Diğer 2B Kalite Likit Varlık Olduğu Alacaklar (Ağırlıklandırılmamış)			0%
+200	1.3.2.2 Diğer 2B Kalite Likit Varlık Teminat Tutarı			0%
+201	1.4 Teminatın Yüksek Kaliteli Likit Varlık Olmadığı Kredili Menkul Kıymet İşlemleri			50%
+202	1.5 Teminatın Diğer Varlık Olduğu Alacaklar			100%
+203	II. Teminatsız Alacaklar			0%
+204	2.1 Gerçek Kişiler ve Perakende Müşteriler			50%
+205	2.2 Finansal Olmayan Kurumsal Kuruluşlar			50%
+206	2.3 Merkezi Yönetimler, Çok Taraflı Kalkınma Bankaları, Kamu Kurumları			50%
+207	2.4 Merkez Bankaları			100%
+208	2.5 Finansal Kuruluşlar			0%
+209	2.5.1 Operasyonel Mevduat/Katılım Fonu			0%
+210	2.5.1.1 Operasyonel Mevduat/Katılım Fonu (Ağırlıklandırılmamış)			0%
+211	2.5.2 Diğer Alacaklar			100%
+212	III. Diğer Nakit Girişleri			0%
+213	3.1 Türev İşlemlerden Kaynaklanan Nakit Girişleri			100%
+214	3.2 Menkul Kıymetlerden Kaynaklanan Nakit Girişleri			100%
+215	3.3 Yatırımcı Hesaplarının Serbest Bırakılmasından Kaynaklanan Nakit Girişleri			100%
+216	3.4 Diğer İşlemlerden Kaynaklanan Nakit Girişleri			0%
+217	3.3.1 Diğer İşlemlerden Kaynaklanan Nakit Girişleri (Ağırlıklandırılmamış)			0%
+218	J. Teminat Swapları Nakit Çıkışları (J1) ve Nakit Girişleri (J2)			Çıkış   Giriş Oranı   Oranı
+219	4.1 Teminatı Açığa Satış İşleminden Kaynaklanan Pozisyonu Kapatmada Kullanılmayanlar			0%
+220	4.1.1 Birinci Kalite Likit Varlık Verilip Karşılığında Birinci Kalite Likit Varlık Alınması			0%- 0%
+221	4.1.2 Birinci Kalite Likit Varlık Verilip Karşılığında 2A Kalite Likit Varlık Alınması			15%
+222	4.1.3 Birinci Kalite Likit Varlık Verilip Karşılığında Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Alınması			25%
+223	4.1.4 Birinci Kalite Likit Varlık Verilip Karşılığında Diğer 2B Kalite Likit Varlık Alınması			50%
+224	4.1.5 Birinci Kalite Likit Varlık Verilip Karşılığında Diğer Varlıkların Alınması			100%
+225	4.1.6 2A Kalite Likit Varlık Verilip Karşılığında Birinci Kalite Likit Varlık Alınması			15%
+226	4.1.7 2A Kalite Likit Varlık Verilip Karşılığında 2A Kalite Likit Varlık Alınması			0% - 0%
+227	4.1.8 2A Kalite Likit Varlık Verilip Karşılığında Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Alınması			10%
+228	4.1.9 2A Kalite Likit Varlık Verilip Karşılığında Diğer 2B Kalite Likit Varlık Alınması			35%
+229	4.1.10 2A Kalite Likit Varlık Verilip Karşılığında Diğer Varlıkların Alınması			85%
+230	4.1.11 Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Verilip Karşılığında Birinci Kalite Likit Varlık Alınması			25%
+231	4.1.12 Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Verilip Karşılığında 2A Kalite Likit Varlık Alınması			10%
+232	4.1.13 Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Verilip Karşılığında Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Alınması			0% - 0%
+233	4.1.14 Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Verilip Karşılığında Diğer 2B Kalite Likit  Varlık Alınması			25%
+234	4.1.15 Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Verilip Karşılığında Diğer Varlıkların Alınması			75%
+235	4.1.16 Diğer 2B Kalite Likit Varlık Verilip Karşılığında  Birinci Kalite Likit Varlık Alınması			50%
+236	4.1.17 Diğer 2B Kalite Likit Varlık Verilip Karşılığında  2A Kalite Likit Varlık Alınması			35%
+237	4.1.18 Diğer 2B Kalite Likit Varlık Verilip Karşılığında Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Alınması			25%
+238	4.1.19 Diğer 2B Kalite Likit Varlık Verilip Karşılığında Diğer 2B Kalite Likit Varlık Alınması			0% - 0%
+239	4.1.20 Diğer 2B Kalite Likit Varlık Verilip Karşılığında Diğer  Varlıkların Alınması			50%
+240	4.1.21 Diğer Varlıkların Verilip Karşılığında Birinci Kalite Likit Varlık Alınması			100%
+241	4.1.22 Diğer Varlıkların Verilip Karşılığında2A Kalite Likit Varlık Alınması			85%
+242	4.1.23 Diğer Varlıkların Verilip  Karşılığında Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Alınması			75%
+243	4.1.24 Diğer Varlıkların Verilip Karşılığında Diğer 2B Kalite Likit Varlık Alınması			50%
+244	4.1.25 Diğer Varlıkların Verilip Karşılığında Diğer Varlıkların Alınması			0% - 0%
+245	4.2 Teminatı Açığa Satış İşleminden Kaynaklanan Pozisyonu Kapatmada Kullanılanlar			0%
+246	4.2.1 Birinci Kalite Likit Varlık Verilip Karşılığında Birinci Kalite Likit Varlık Alınması			0%  - 0%
+247	4.2.2 Birinci Kalite Likit Varlık Verilip Karşılığında 2A Kalite Likit Varlık Alınması			0%
+248	4.2.3 Birinci Kalite Likit Varlık Verilip Karşılığında Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Alınması			0%
+249	4.2.4 Birinci Kalite Likit Varlık Verilip Karşılığında Diğer 2B Kalite Likit Varlık Alınması			0%
+250	4.2.5 Birinci Kalite Likit Varlık Verilip Karşılığında Diğer Varlıkların Alınması			0%
+251	4.2.6 2A Kalite Likit Varlık Verilip Karşılığında Birinci Kalite Likit Varlık Alınması			15%
+252	4.2.7 2A Kalite Likit Varlık Verilip Karşılığında 2A Kalite Likit Varlık Alınması			0% - 0%
+253	4.2.8 2A Kalite Likit Varlık Verilip Karşılığında Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Alınması			0%
+254	4.2.9 2A Kalite Likit Varlık Verilip Karşılığında Diğer 2B Kalite Likit Varlık Alınması			0%
+255	4.2.10 2A Kalite Likit Varlık Verilip Karşılığında Diğer Varlıkların Alınması			0%
+256	4.2.11 Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Verilip Karşılığında Birinci Kalite Likit Varlık Alınması			25%
+257	4.2.12 Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Verilip Karşılığında 2A Kalite Likit Varlık Alınması			10%
+258	4.2.13 Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Verilip Karşılığında Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Alınması			0%  - 0%
+259	4.2.14 Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Verilip Karşılığında Diğer 2B Kalite Likit Varlık Alınması			0%
+260	4.2.15 Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Verilip Karşılığında Diğer Varlıkların Alınması			0%
+261	4.2.16 Diğer 2B Kalite Likit Varlık Verilip Karşılığında  Birinci Kalite Likit Varlık Alınması			50%
+262	4.2.17 Diğer 2B Kalite Likit Varlık Verilip Karşılığında 2A Kalite Likit Varlık Alınması			35%
+263	4.2.18 Diğer 2B Kalite Likit Varlık Verilip Karşılığında Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Alınması			25%
+264	4.2.19 Diğer 2B Kalite Likit Varlık Verilip Karşılığında Diğer 2B Kalite Likit Varlık Alınması			0% - 0%
+265	4.2.20 Diğer 2B Kalite Likit Varlık Verilip Karşılığında Diğer  Varlıkların Alınması			0%
+266	4.2.21 Diğer Varlıkların Verilip Birinci Kalite Likit Varlık Alınması			100%
+267	4.2.22 Diğer Varlıkların Verilip 2A Kalite Likit Varlık Alınması			85%
+268	4.2.23 Diğer Varlıkların Verilip  Konut Finansmanından Kaynaklanan İpoteğe Dayalı Menkul Kıymet Alınması			75%
+269	4.2.24 Diğer Varlıkların Verilip Diğer 2B Kalite Likit Varlık Alınması			50%
+270	4.2.25 Diğer Varlıkların Verilip Diğer Varlıkların Alınması			0% - 0%
+271	K. Nakit Girişi Üst Sınırı (%75*(H+J1))			0%
+272	L. Üst Sınır Uygulanmış Toplam Nakit Girişleri (Min (K.(İ+J2))			#N/A
+273	M. Net Nakit Çıkışları ((H+J1)-L)			0%
+274	N. Günlük Yabancı Para Likidite Karşılama Oranı (G/M)			0%
+275	O. Günlük Toplam Likidite Karşılama Oranı (G/M)			0%
+276	P. Yabancı Para Likidite Karşılama Oranı (?N/n*)			0%
+277	R. Toplam Likidite Karşılama Oranı (?O/n*)			0%
